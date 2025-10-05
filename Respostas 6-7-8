@@ -1,0 +1,49 @@
+Respostas 6, 7 e 8
+
+6:
+
+Google Tag Manager
+
+A diferença entre "Variavel", "Trigger" e "Tag" no GTM é:
+
+"Tag", É o "O quê". É o trecho do código que você quer executar, geralmente para enviar dados para uma ferramenta de terceiros (como o Google Analytics)
+
+"Trigger": É o "Quando". É a regra que define quando uma Tag deve ser disparada. Por exemplo, um trigger pode ser "quando a página é visulizada" ou "quando algum botão especifico é clicado"
+
+"Variavel": É a "Informação". É um valor que pode mudar, usado para armazenar e passar informações para as Tags e Triggers. Por exemplo, uma variavel pode conter o valor de um produto, o ID de um formulario ou a URL da pagina atual.
+
+7:
+Data Layer é um objeto Javascript que atua como uma camada de comunicação entre o site e o GTM
+
+É uma estrutura padronizada(um array de objetos) onde você pode armazenar temporariamente qualquer dado que queira passar para o GTM
+
+Sua principal impotancia é desacoplar a implementação de tags da estrutura do site. Em vez de os devs inserirem códigos de marketing complexos diretamente no código-fonte, eles simplesmente enviam informações para o Data Layer. A partir dái, 
+a equipe de marketing ou analise pode usar a interface do GTM para ler esse dados e configurar suas tags, sem precisar de novas alterações no código do site. Isso torna a gestão de tags mais organizada, flexivel e menos propensa a erros.
+
+8:
+Para implementar um novo trackeamento de banners promocionais de forma eficiente, os passos seriam:
+
+Definição de Requisitos: Reunir-se com as partes interessadas (marketing, analistas) para entender o objetivo. O que queremos medir? Cliques, visualizações, conversões geradas pelos banners? Quais dados são importantes? (ID do banner, nome da campanha)
+
+Plano de Mensuração: Criar um documento especificando exatamente o que será rastreado. Isso inclui:
+-Nome od eventos: ex: view_promotion (visualização) e select_promotion(cli]que)
+-Parametros do Data Layer: ex: promotion_id, promotion_name
+-Quando disparar: Definir regras de quando cada evento deve ser enviado ao Data Layer
+
+Implementação Técnica: O time de desenvolvimento usa o plano de mensuração para implementar os códigos no site, nos locais corretos onde os banners são exibidos e clicados
+
+Configuração no GTM: Criar as Variaveis, Triggers e Tags correspondentes no GTM para capturar os dados do Data Layer e envia-los para a ferramenta de analise
+
+Teste e validação: usar o modo de visualização (Preview Mode) do GTM para testar o máximo possivel a implementação, garantindo que os eventos disparem corretamente e com os dados esperados
+
+Publicação e Monitoramento: Publicar a versão do container do GTM e monitorar os dados na ferramenta de analise para garantir que tudo está sendo coletado como planejado
+
+O alinhamento é crucial e pode ser garantido atraves de:
+
+Documentação centralizada: O plano de mensuração deve ser a fonte única de verdade, compartilhada e acesivel a todos os envolvidos. Ela traduz a necessidade de negocio em um requisito tecnico claro
+
+Reunião de Kick-off: Iniciar o projeto com uma renião envolvendo todas as equipes para alinhar os objetivos, responsabilidades e prazos.
+
+Comunicação continua: Manter canais de comunução abertos (como o slack, teams ou reniões rapidas de status) para resolver duvidas e reportar progresso
+
+Validação cruzada: Antes da publicação, a equipe de marketing ou analise deve validar a implementação no ambiente de testes para confirmar que o resultado atende a solilcitação original. Isso garante que a entrega técnica está alinhada com a necessidade de negocio
